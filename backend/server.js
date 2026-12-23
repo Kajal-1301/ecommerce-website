@@ -1,5 +1,5 @@
 const express = require("express")
-const dotenv = require("dotenv");
+require("dotenv").config();
 const cors = require("cors");
 const cookieParser = require("cookie-parser");
 const dns = require("dns");
@@ -8,15 +8,14 @@ const connectDB = require("./config/db");
 const mainRouter = require("./routes/main/mainRouter")
 
 
-dotenv.config();
 const app = express();
 
 app.use(cookieParser());
 
 app.use(
     cors({
-        origin: "http://localhost:5173",
-        methods: ['GET', 'POST', 'PUT', 'DELETE'],
+        origin: [ "http://localhost:5173", process.env.FRONTEND_URL ].filter(Boolean),
+        methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
         allowedHeaders: [
             "Content-Type",
             "Authorization",
