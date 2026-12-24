@@ -7,12 +7,10 @@ const dns = require("dns");
 const connectDB = require("./config/db");
 const mainRouter = require("./routes/main/mainRouter")
 
-
 const app = express();
 
 app.use(cookieParser());
 
-app.use("/", mainRouter)                              //-------------- Main router -----------------//
 
 app.use(
     cors({
@@ -31,6 +29,7 @@ app.use(
 
 app.use(express.json());
 
+app.use("/", mainRouter)                              //-------------- Main router -----------------//
 
 const port = process.env.PORT || 5000
 
