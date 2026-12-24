@@ -12,9 +12,11 @@ const app = express();
 
 app.use(cookieParser());
 
+app.use("/", mainRouter)                              //-------------- Main router -----------------//
+
 app.use(
     cors({
-        origin: [ "http://localhost:5173", process.env.FRONTEND_URL ].filter(Boolean),
+        origin: [ "http://localhost:5173", "https://ecommerce-website-kajal-dev.vercel.app" ].filter(Boolean),
         methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE'],
         allowedHeaders: [
             "Content-Type",
@@ -29,7 +31,6 @@ app.use(
 
 app.use(express.json());
 
-app.use("/", mainRouter)                              //-------------- Main router -----------------//
 
 const port = process.env.PORT || 5000
 
